@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b5cff">
+    <title>UPI QR Code Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="generator-card">
+            <header class="hero">
+                <div class="brand-mark" aria-hidden="true">₹</div>
+                <div>
+                    <p class="eyebrow">UPI Payment</p>
+                    <h1>QR Code Generator</h1>
+                </div>
+            </header>
+
+            {% if error %}
+            <div class="alert alert-error" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form class="qr-form" action="/generate" method="post">
+                <label for="upi_id">UPI ID</label>
+                <input id="upi_id" name="upi_id" type="text"
+                       value="{{ upi_id or '' }}" placeholder="rahul@okaxis"
+                       autocomplete="off" required>
+
+                <label for="amount">Amount (₹)</label>
+                <input id="amount" name="amount" type="number"
+                       value="{{ amount or '' }}" placeholder="Optional"
+                       min="0.01" max="100000" step="0.01">
+
+                <button class="primary-button" type="submit">Generate QR Code</button>
+            </form>
+
+            {% if qr_base64 %}
+            <section class="result-card" aria-live="polite">
+                <div class="qr-frame">
+                    <img src="data:image/png;base64,{{ qr_base64 }}"
+                         alt="UPI payment QR code">
+                </div>
+                <div class="payment-summary">
+                    <p class="summary-label">Scan &amp; Pay</p>
+                    {% if upi_request.amount is not none %}
+                    <p class="amount">₹{{ "%.2f"|format(upi_request.amount) }}</p>
+                    {% else %}
+                    <p class="amount">Enter amount manually</p>
+                    {% endif %}
+                    <p class="upi-id">{{ upi_request.upi_id }}</p>
+                    <div class="actions">
+                        <a class="download-button"
+                           href="/download?upi_id={{ upi_request.upi_id | urlencode }}{% if upi_request.amount is not none %}&amount={{ upi_request.amount }}{% endif %}"
+                           download="upi-payment-qr.png">Download QR (PNG)</a>
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+        </section>
+    </main>
+    <footer class="site-footer">Rahul Yadav</footer>
+</body>
+</html>
