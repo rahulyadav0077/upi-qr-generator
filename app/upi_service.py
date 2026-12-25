@@ -21,7 +21,7 @@ class UPIRequest(BaseModel):
         if not cleaned:
             raise ValueError("UPI ID is required")
         if "@" not in cleaned:
-            raise ValueError("UPI ID must contain '@', for example rahul@okaxis")
+            raise ValueError("UPI ID must contain '@', for example rahul@icici12")
         if cleaned.count("@") != 1:
             raise ValueError("UPI ID must contain exactly one '@'")
         local, handle = cleaned.split("@", 1)

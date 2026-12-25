@@ -20,7 +20,7 @@ POST /api/generate-qr
 Content-Type: application/json
 
 {
-  "upi_id": "rahul@okaxis",
+  "upi_id": "rahul@icici12",
   "payee_name": "Rahul Yadav",
   "amount": 500,
   "note": "Order #102"

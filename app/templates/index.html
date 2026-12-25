@@ -25,7 +25,7 @@
             <form class="qr-form" action="/generate" method="post">
                 <label for="upi_id">UPI ID</label>
                 <input id="upi_id" name="upi_id" type="text"
-                       value="{{ upi_id or '' }}" placeholder="rahul@okaxis"
+                       value="{{ upi_id or 'rahul@icici12' }}" placeholder="rahul@icici12"
                        autocomplete="off" required>
 
                 <label for="amount">Amount (₹)</label>
@@ -60,6 +60,6 @@
             {% endif %}
         </section>
     </main>
-    <footer class="site-footer">Rahul Yadav</footer>
+    <footer class="site-footer">Built by Rahul Yadav</footer>
 </body>
 </html>
